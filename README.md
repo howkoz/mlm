@@ -6,4 +6,4 @@ Site: https://howkoz.github.io/mlm/
 
 All people, orders and figures are invented for teaching. Plan rules are simple teaching versions held to a common 25 percent of CV ceiling so the comparison is about shape, not budget.
 
-Built from a Python model (`simulator/model.py`); the workbook, pages and brochures are generated from it.
+The workbook, pages and brochures are all generated from one calculation source (`simulator/model.py`).
