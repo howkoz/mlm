@@ -1,0 +1,8 @@
+<svg viewBox="0 0 900 262" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif"><rect width="900" height="262" fill="#ffffff"/>
+      <circle cx="450" cy="40" r="16" fill="#14212B"/><text x="450" y="45" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">Ana</text>
+      <line x1="450" y1="56" x2="250" y2="95" stroke="#9AA3AB" stroke-width="2"/><line x1="450" y1="56" x2="650" y2="95" stroke="#9AA3AB" stroke-width="2"/>
+      <rect x="110" y="95" width="280" height="120" fill="#DCE7F7" stroke="#2B5FA8" stroke-width="2"/><text x="250" y="120" text-anchor="middle" font-size="14" font-weight="700">Left leg</text><text x="250" y="142" text-anchor="middle" font-size="20" font-weight="700" fill="#2B5FA8">1,488 CV</text>
+      <rect x="510" y="95" width="280" height="101" fill="#DCE7F7" stroke="#2B5FA8" stroke-width="2"/><text x="650" y="120" text-anchor="middle" font-size="14" font-weight="700">Right leg</text><text x="650" y="142" text-anchor="middle" font-size="20" font-weight="700" fill="#2B5FA8">1,008 CV</text>
+      <text x="650" y="214" text-anchor="middle" font-size="12.5" fill="#2B5FA8" font-weight="700">weaker leg: paid 10% = $100.80</text>
+      <text x="250" y="233" text-anchor="middle" font-size="12.5" fill="#B8461B" font-weight="700">480 CV excess: not paid this month</text>
+    </svg>

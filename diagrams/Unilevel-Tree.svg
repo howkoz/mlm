@@ -1,0 +1,35 @@
+<svg viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <rect width="900" height="380" fill="#ffffff"/>
+        <!-- level bands -->
+        <g font-size="12" fill="#4A5560">
+          <rect x="20" y="30" width="860" height="46" fill="#F7F5F0"/><text x="30" y="58" font-weight="700" fill="#14212B">You</text>
+          <rect x="20" y="86" width="860" height="46" fill="#E3F0EA"/><text x="30" y="114" font-weight="700" fill="#0B6E4F">Level 1</text><text x="90" y="114">10%</text>
+          <rect x="20" y="142" width="860" height="46" fill="#EAF3EE"/><text x="30" y="170" font-weight="700" fill="#0B6E4F">Level 2</text><text x="90" y="170">6%</text>
+          <rect x="20" y="198" width="860" height="46" fill="#F0F6F2"/><text x="30" y="226" font-weight="700" fill="#0B6E4F">Level 3</text><text x="90" y="226">4%</text>
+          <rect x="20" y="254" width="860" height="46" fill="#F4F8F5"/><text x="30" y="282" font-weight="700" fill="#0B6E4F">Level 4</text><text x="90" y="282">3%</text>
+          <rect x="20" y="310" width="860" height="46" fill="#F7FAF8"/><text x="30" y="338" font-weight="700" fill="#0B6E4F">Level 5</text><text x="90" y="338">2%</text>
+        </g>
+        <!-- edges -->
+        <g stroke="#9AA3AB" stroke-width="1.5" fill="none">
+          <line x1="500" y1="63" x2="360" y2="99"/><line x1="500" y1="63" x2="500" y2="99"/><line x1="500" y1="63" x2="640" y2="99"/>
+          <line x1="360" y1="119" x2="320" y2="155"/><line x1="360" y1="119" x2="400" y2="155"/>
+          <line x1="500" y1="119" x2="470" y2="155"/><line x1="500" y1="119" x2="530" y2="155"/><line x1="500" y1="119" x2="590" y2="155"/>
+          <line x1="640" y1="119" x2="660" y2="155"/>
+          <line x1="320" y1="175" x2="300" y2="211"/><line x1="320" y1="175" x2="340" y2="211"/><line x1="400" y1="175" x2="400" y2="211"/>
+          <line x1="470" y1="175" x2="460" y2="211"/><line x1="530" y1="175" x2="530" y2="211"/><line x1="590" y1="175" x2="600" y2="211"/><line x1="660" y1="175" x2="670" y2="211"/>
+          <line x1="300" y1="231" x2="300" y2="267"/><line x1="400" y1="231" x2="400" y2="267"/><line x1="460" y1="231" x2="460" y2="267"/><line x1="600" y1="231" x2="600" y2="267"/><line x1="670" y1="231" x2="670" y2="267"/>
+          <line x1="300" y1="287" x2="300" y2="323"/><line x1="460" y1="287" x2="460" y2="323"/><line x1="670" y1="287" x2="670" y2="323"/>
+        </g>
+        <!-- nodes -->
+        <g font-size="12" text-anchor="middle" fill="#14212B">
+          <circle cx="500" cy="53" r="14" fill="#14212B"/><text x="500" y="57" fill="#fff" font-weight="700">You</text>
+          <g fill="#0B6E4F"><circle cx="360" cy="109" r="11"/><circle cx="500" cy="109" r="11"/><circle cx="640" cy="109" r="11"/></g>
+          <g fill="#3A8F6E"><circle cx="320" cy="165" r="11"/><circle cx="400" cy="165" r="11"/><circle cx="470" cy="165" r="11"/><circle cx="530" cy="165" r="11"/><circle cx="590" cy="165" r="11"/><circle cx="660" cy="165" r="11"/></g>
+          <g fill="#5FA98A"><circle cx="300" cy="221" r="11"/><circle cx="340" cy="221" r="11"/><circle cx="400" cy="221" r="11"/><circle cx="460" cy="221" r="11"/><circle cx="530" cy="221" r="11"/><circle cx="600" cy="221" r="11"/><circle cx="670" cy="221" r="11"/></g>
+          <g fill="#86C0A7"><circle cx="300" cy="277" r="11"/><circle cx="400" cy="277" r="11"/><circle cx="460" cy="277" r="11"/><circle cx="600" cy="277" r="11"/><circle cx="670" cy="277" r="11"/></g>
+          <g fill="#ADD6C4"><circle cx="300" cy="333" r="11"/><circle cx="460" cy="333" r="11"/><circle cx="670" cy="333" r="11"/></g>
+        </g>
+        <text x="880" y="58" font-size="12" text-anchor="end" fill="#4A5560">width is unlimited</text>
+        <text x="880" y="338" font-size="12" text-anchor="end" fill="#B8461B">below here, nothing pays you</text>
+        <text x="30" y="372" font-size="11.5" fill="#4A5560">Percentages are the example plan's rates: they apply to Commissionable Volume (CV), not to price. 10 + 6 + 4 + 3 + 2 = 25 percent is the most any order can ever pay out.</text>
+      </svg>
