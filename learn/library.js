@@ -1,4 +1,4 @@
-const OR='https://orvanna.io/'
+
 function library(){
 return `<section id="library"><div class="eyebrow">Written library · 31-person workbook</div><h2>Read the five plans</h2>
 <p>Open any plan for its rules, payment diagrams, full guide and workbook. Use the same team in the simulator to compare the results.</p>
@@ -19,8 +19,8 @@ function caseStudy(){return `<section id="orvanna">
 <p class="small sub">This illustration holds the original 37-person team and its 8,370 SV constant. It uses Orvanna’s level rates only. The proposed Builder override and second-leg bonus are excluded. The separate Plan School simulator uses 31 people and different rates.</p>
 <div id="handbook"><div class="eyebrow">Orvanna reference</div><h2>Plan handbook</h2><p>Search the full plan and common questions. The first part covers the demonstration plan. The second explores proposed changes.</p>
 <div class="actions" id="bookTools"><input id="bookSearch" type="search" placeholder="Search by topic, such as customer sales or rank" aria-label="Search the Orvanna handbook"><span id="hits" role="status"></span><button class="tab" id="clearOR">Clear</button></div>
-${[['Version 1.3 and worked examples',chaptersOR.slice(0,15)],['Proposed Builder plan · model only',chaptersOR.slice(15,24)],['Key terms',chaptersOR.slice(24)],['Frequently asked questions',questionsOR.map(([t,h],i)=>['faq'+i,t,h])]].map(([heading,entries])=>`<div class="bookGroup"><h3>${heading}</h3>${entries.map(([key,t,html])=>`<details class="entry" id="orvanna-${key}"><summary>${t}</summary><div class="chapterBody">${html}</div><div class="actions"><a class="link" href="#handbook">↑ Handbook</a><a class="link" href="${OR}${key.startsWith('faq')?'faq.html':'comp-plan-full.html#'+key}">Original source ↗</a></div></details>`).join('')}</div>`).join('')}
-<div id="originals"><h3>Original Orvanna publications</h3><div class="actions">${[['comp-plan','Plan overview'],['comp-plan-full','Full plan'],['plan-brochure','Illustrated brochure'],['comp-plan-print','Print edition'],['faq','All questions']].map(([slug,label])=>`<a class="tab" href="${OR+slug}.html">${label} ↗</a>`).join('')}</div></div></div></section>`
+${[['Version 1.3 and worked examples',chaptersOR.slice(0,15)],['Proposed Builder plan · model only',chaptersOR.slice(15,24)],['Key terms',chaptersOR.slice(24)],['Frequently asked questions',questionsOR.map(([t,h],i)=>['faq'+i,t,h])]].map(([heading,entries])=>`<div class="bookGroup"><h3>${heading}</h3>${entries.map(([key,t,html])=>`<details class="entry" id="orvanna-${key}"><summary>${t}</summary><div class="chapterBody">${html}</div><div class="actions"><a class="link" href="#handbook">↑ Handbook</a></div></details>`).join('')}</div>`).join('')}
+</div></section>`
 }
 function bindOR(){
  function update(){
