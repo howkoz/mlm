@@ -26,3 +26,8 @@ figure:has(>svg){overflow-x:auto;max-width:100%}
 .wrap figure>svg,.page:not(:has(.main)) figure>svg{min-width:880px}
 figcaption,.page figcaption,.wrap figcaption{font:500 14px/1.55 Manrope,Arial,sans-serif;color:#415974;margin-top:10px}
 @media print{.wrap figure>svg,.page:not(:has(.main)) figure>svg{min-width:0}}
+.wrap h1,.cover h1,.head h1{letter-spacing:-.025em;line-height:1.2}
+h2,.page h2,h3{letter-spacing:-.018em;line-height:1.25}
+.wrap :is(p,li,.say),.page:not(:has(.main)) :is(p,li){font-size:16px;line-height:1.65}
+.wrap :is(.k,th),.page:not(:has(.main)) :is(.k,th){font-size:13px;line-height:1.4;letter-spacing:.045em}
+.wrap :is(figcaption,.foot),.page :is(figcaption,.foot){font-size:14px;line-height:1.55}

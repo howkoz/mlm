@@ -36,3 +36,17 @@
 button.pcRow:hover{background:#e6eefa}.pcRow[aria-pressed=true]{background:#dce9ff;color:#1447a3;box-shadow:inset 4px 0 #174eba}
 @media(max-width:920px){.startFields{grid-template-columns:1fr 1fr}.paySummary{gap:6px}.paySummary>div{padding:10px}}
 @media(max-width:680px){.startFields,.paySummary{grid-template-columns:1fr}.startFields label:first-child{display:block}.paySummary>div{display:grid;grid-template-columns:auto auto;align-items:center}.paySummary strong{text-align:right}.paySummary small{grid-column:1/-1}.pcRow{font-size:13px;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:10px 6px;overflow-wrap:anywhere}.pcRow span:first-child{grid-column:1/-1}.pcHead span:first-child{display:none}.pcRow span:nth-child(2){text-align:left}.pcHead{font-size:12px}}
+/* Shared reading scale for site navigation, lessons and tools */
+body{font-size:16px;line-height:1.6;font-weight:500}
+:is(.intro,.lesson,.space,.ops,.wrap) :is(h1,h2,h3),.wrap h1{letter-spacing:-.025em;line-height:1.2;font-weight:800}
+.wrap :is(h2,h3){letter-spacing:-.018em}
+.wrap :is(p,li,summary){line-height:1.65}
+.wrap :is(summary,label,button.tab,.tab,.link,.btn,.resources a),header nav a,footer,.studyBar a,.studyTools :is(a,button){font-size:15px;line-height:1.45}
+.wrap :is(summary,button.tab,.tab,.link,.btn,.resources a),header nav a{font-weight:700}
+.wrap :is(details>summary,.ruleFind input,.ruleFind span,.docs p:not(.small),.resources h3){font-size:16px}
+.wrap .libraryList>details>summary{font-size:18px}
+.wrap :is(.small,.caption,.paySummary small,.pcHead,.opNav a),.studyBar label,.studyTools select{font-size:14px;line-height:1.5}
+.wrap .eyebrow,.intro .eyebrow,.ops .eyebrow{font-size:12px;line-height:1.5;font-weight:800;letter-spacing:.085em}
+.wrap .libraryList>details>summary span{font-size:14px;letter-spacing:.025em}
+@media(max-width:1000px){header{flex-wrap:wrap}header nav{flex-wrap:wrap;gap:12px 16px}}
+@media(max-width:680px){.wrap :is(.btn,.link,.tab),header nav a,.studyBar a,.studyTools :is(a,button),.wrap .opNav a{font-size:14px}.wrap .pcHead{font-size:12px}.wrap .libraryList>details>summary{font-size:17px}.wrap .btn{white-space:normal}}
