@@ -8,7 +8,7 @@ function hub(){
 return `<div class="intro"><div><div class="eyebrow">DIRECT SELLING &nbsp; / &nbsp; LEARNING CENTER</div>
 <h1>Compensation<br>plans, <em>explained.</em></h1>
 <p>Follow a sale through five MLM plans. See who qualifies, how payments move up a team and why the same orders can produce different commissions.</p>
-<div class="actions"><a href="#lessons" class="btn">Explore the plans &nbsp; ↓</a><a href="#simulator" class="btn ghost">Try the simulator ↗</a></div></div>
+<div class="actions"><a href="#lessons" class="btn">Explore the plans &nbsp; ↓</a><a href="#simulator" class="btn ghost">Try the simulator →</a></div></div>
 <div class="preview"><div class="row"><strong>Monthly commissions</strong><span class="pill">31 people</span></div>
 <div class="switch" id="switch">${['Whole team','Ana','Ben','Cara'].map((n,i)=>`<button data-id="${i-1}" aria-pressed="${!i}">${n}</button>`).join('')}</div>
 <div id="mini"></div><div class="row caption"><span>Workbook example · ${num(baseCase.total)} CV</span><a href="#simulator">Edit orders →</a></div></div></div>`
@@ -21,14 +21,15 @@ function resources(i){
 let g=guides[i],pdf=s=>baseURL+s.replace('.html','.pdf')
 return `<div class="docs"><div class="eyebrow">Written guide · 31-person workbook</div><h2>${labels[i]} rules</h2><p>Use these rates with the simulator. The ten-person film uses a separate teaching example.</p><br>
 ${g.rules.map(([q,a,b],j)=>`<details ${j?'':'open'}><summary>${q}</summary><p>${a}</p><p class="small">${b.replace("; what the regulator wants to see","")}</p></details>`).join('')}
-<div class="resources"><div><h3>Study the plan</h3><a href="${baseURL+g.guide}">Full written explanation ↗</a><a href="${baseURL+g.book}">Plan brochure ↗</a><a href="#simulator-${films[i].key}">Simulate this plan →</a></div>
-<div><h3>Follow a payment</h3>${g.maps.map(m=>`<a href="${baseURL+m}">${m.includes('Mature')?'Explore a mature team':'Trace a single $100 sale'} ↗</a>`).join('')}<p class="small">These diagrams use their own example amounts.</p></div>
+<div class="resources"><div><h3>Study the plan</h3><a href="#${films[i].key}">Watch the video →</a><a href="#full-${films[i].key}">Full written explanation →</a><a href="#book-${films[i].key}">Plan brochure →</a><a href="#simulator-${films[i].key}">Simulate this plan →</a></div>
+<div><h3>Follow a payment</h3>${g.maps.map(m=>`<a href="#${m.includes('Mature')?'team':'sale'}-${films[i].key}">${m.includes('Mature')?'Explore a mature team':'Trace a single $100 sale'} →</a>`).join('')}<p class="small">These diagrams use their own example amounts.</p></div>
 <div><h3>Keep a copy</h3><a href="${pdf(g.guide)}" download>Guide PDF ↓</a><a href="${pdf(g.book)}" download>Brochure PDF ↓</a><a href="${baseURL+g.excel}" download>Plan workbook ↓</a></div></div></div>`
 }
 function guide(i){
-$('main').innerHTML=`<div class="space"><div class="eyebrow">Reference library</div><h1>Written plans</h1><div class="actions">${labels.map((n,j)=>`<a class="tab ${j===i?'active':''}" href="#read-${films[j].key}">${n}</a>`).join('')}</div>${resources(i)}<div class="actions"><a class="btn" href="#${films[i].key}">▶ Watch the film</a><a class="link" href="${baseURL}reference.html">Original library ↗</a></div>${more()}</div>`
+$('main').innerHTML='<div class="space">'+resources(i)+more()+'</div>'
+mountTabs(i,'read')
 }
-function more(){return `<div class="resources"><div><h3>Getting started</h3><a href="${baseURL}business/The-Direct-Selling-Business-Explained.html">How direct selling works ↗</a><a href="#words">Glossary →</a></div><div><h3>Compare plans</h3><a href="${baseURL}plans/06-Comparison/06-Five-Plans-Compared.html">Written comparison ↗</a><a href="#ranking">Watch the ranking →</a></div><div><h3>Explore the model</h3><a href="#simulator">Payout simulator →</a><a href="${book}" download>Full Excel workbook ↓</a></div></div>`}
+function more(){return `<div class="resources"><div><h3>Getting started</h3><a href="#business">How direct selling works →</a><a href="#words">Glossary →</a></div><div><h3>Compare plans</h3><a href="#comparison">Written comparison →</a><a href="#ranking">Watch the ranking →</a></div><div><h3>Explore the model</h3><a href="#simulator">Payout simulator →</a><a href="${book}" download>Full Excel workbook ↓</a><a href="#how">How the model works →</a></div></div>`}
 const descriptions=[
  'Follow commissions up five sponsor levels at 10%, 6%, 4%, 3% and 2% of commissionable volume (CV).',
  'Compare left and right branch volume. The smaller branch pays 10% of its CV.',

@@ -9,7 +9,7 @@ $('main').innerHTML=`<div class="ops"><div class="opsHead"><div><div class="eyeb
 <g fill="none" stroke="#5c85ae" stroke-width="2"><path d="M25 92H330M48 92L128 38L203 74L291 27" stroke-dasharray="5 5"/></g>
 ${[[48,92],[128,38],[203,74],[291,27]].map(([x,y],j)=>`<g transform="translate(${x} ${y})"><path d="M-30 0V9L0 24L30 9V0" fill="#3974c9"/><path d="M-30 0L0 -15L30 0L0 15Z" fill="${i===j?'#59efd3':'#bde5ff'}"/><circle r="5" fill="#143769"/><text y="41" text-anchor="middle" font-size="12" font-weight="bold" fill="#163755">${['Order','Money','Team','Launch'][j]}</text></g>`).join('')}</svg></div>
 <div class="opNav">${opNames.map((label,j)=>`<a href="#${opTabs[j]}" ${j===i?'aria-current="page"':''}><span>0${j+1}</span>${label}</a>`).join('')}</div>
-<div id="opBody"></div><div class="row opNext"><a href="#home" class="link">← MLM U home</a><a class="btn" href="#${opTabs[(i+1)%4]}">${i===3?'Replay the order':opNames[i+1]} →</a></div></div>`
+<div id="opBody"></div><div class="row opNext"><a href="#business" class="link">Read the business guide →</a><a class="btn" href="#${opTabs[(i+1)%4]}">${i===3?'Replay the order':opNames[i+1]} →</a></div></div>`
 ;[opMap,opMoney,opRoles,opLaunch][i]();scrollTo(0,0)
 }
 function opMap(){

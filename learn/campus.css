@@ -1,0 +1,12 @@
+.studyBar,.studyTools,.studyBar>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.studyBar{margin:16px 0 0;padding:16px 20px;justify-content:space-between;background:linear-gradient(115deg,#d1e0f2,#deebf6 54%,#c2dfe9);border:1px solid #b1c9de;border-radius:20px}
+.studyBar label{font-size:11px;color:#355779;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.studyBar select,.studyTools select{display:block;font:700 15px Manrope,sans-serif;background:#f7faff;border:1px solid #a3bbd6;color:#132e4b;border-radius:10px;padding:9px;margin-top:4px;max-width:100%}
+.studyBar a,.studyTools :is(a,button){color:#183d66;font-size:14px;font-weight:800;border-radius:10px;padding:10px 12px;text-decoration:none;background:none;border:0;cursor:pointer}
+.studyBar a:hover,.studyTools :is(a,button):hover{background:#f6f8fc}
+.studyBar a[aria-current]{color:white;background:#174eba}
+.studyTools{margin:14px 0}.studyTools span{flex:1}.studyTools select{max-width:min(420px,100%);font-size:14px}
+#reader{display:block;min-width:0}
+.studyBar+.lesson,.studyBar+.space{padding-top:24px}
+@media(max-width:760px){.studyBar{padding:12px}.studyBar>div{gap:3px}.studyBar a{padding:8px;font-size:13px}.studyBar label,.studyBar select{width:100%}.studyTools select{width:100%}}
+@media print{body:has(#reader) :is(header,footer,.studyBar,.studyTools,#main>#reader~*){display:none!important}#main{width:100%;margin:0}}
