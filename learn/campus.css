@@ -24,3 +24,15 @@
 .startCard button:disabled{opacity:.55;cursor:default}.startCard .actions{margin:18px 0}
 @media(prefers-reduced-motion:no-preference){.startTrack i{animation:grow .45s ease-out;transform-origin:left}}
 @media(max-width:680px){.startFields{grid-template-columns:1fr;gap:8px}.startFields label{display:flex;align-items:center;justify-content:space-between}.startFields input{width:38%;font-size:16px}.startRead{padding:14px}.startCard .actions button{width:100%;white-space:normal}}
+.startFields{grid-template-columns:1.25fr repeat(3,1fr)}
+.startFields select{display:block;background:#eef4ff;color:#174eba;border:1px solid #799cda;border-radius:10px;width:100%;padding:10px 6px;font-size:17px;font-weight:800;margin-top:6px;height:49px}
+.paySummary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.paySummary>div{padding:15px;background:#edf2f9;border-radius:14px;color:#38536f;font-size:14px;font-weight:700}
+.paySummary strong{display:block;color:#123465;font-size:clamp(19px,2.2vw,28px);margin:3px 0;overflow-wrap:anywhere}
+.paySummary small{font-size:13px;font-weight:500}
+#planCompare{margin:24px 0 14px}
+.pcRow{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:10px;text-align:right;border:0;border-bottom:1px solid #cbd8e7;background:transparent;color:#1c3957;padding:12px;width:100%;font-size:15px;font-weight:700;align-items:center}
+.pcRow span:first-child{text-align:left}.pcHead{font-size:13px;color:#46627e}
+button.pcRow:hover{background:#e6eefa}.pcRow[aria-pressed=true]{background:#dce9ff;color:#1447a3;box-shadow:inset 4px 0 #174eba}
+@media(max-width:920px){.startFields{grid-template-columns:1fr 1fr}.paySummary{gap:6px}.paySummary>div{padding:10px}}
+@media(max-width:680px){.startFields,.paySummary{grid-template-columns:1fr}.startFields label:first-child{display:block}.paySummary>div{display:grid;grid-template-columns:auto auto;align-items:center}.paySummary strong{text-align:right}.paySummary small{grid-column:1/-1}.pcRow{font-size:13px;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:10px 6px;overflow-wrap:anywhere}.pcRow span:first-child{grid-column:1/-1}.pcHead span:first-child{display:none}.pcRow span:nth-child(2){text-align:left}.pcHead{font-size:12px}}

@@ -26,13 +26,13 @@ return `<div class="opStack">${costs.map((v,i)=>`<i style="background:${opColors
 }
 const opFields=[
 ['Active distributors',100,0,5000,1],['Customers per distributor',10,0,100,1],['Packs per customer',1,1,10,1],
-['Product cost per pack ($)',14,0,60,.25],['Shipping per pack ($)',6,0,40,.25],['Processing fee (%)',3,0,10,.1],['Commission (% of 48 CV)',25,0,25,1],['Full refunds (%)',4,0,100,1],['Lost chargebacks (%)',1,0,100,1],['Fee per lost dispute ($)',15,0,100,1],['Monthly fixed costs ($)',18000,0,500000,100],['Opening cash ($)',30000,0,1000000,100]]
+['Product cost per pack ($)',14,0,60,.25],['Shipping per pack ($)',6,0,40,.25],['Processing fee (%)',3,0,10,.1],['Commission (% of 48 CV)',25,0,25,.0001],['Full refunds (%)',4,0,100,1],['Lost chargebacks (%)',1,0,100,1],['Fee per lost dispute ($)',15,0,100,1],['Monthly fixed costs ($)',18000,0,500000,100],['Opening cash ($)',30000,0,1000000,100]]
 const opDefault=opFields.map(x=>x[1])
 let opValues=opDefault.slice()
 function month(values){
  const [team,buyers,qty,cost,ship,fee,rate,refund,dispute,penalty,fixed,cash]=values
  const packs=team*buyers*qty,retained=1-(refund+dispute)/100,net=60*retained,commission=.48*rate*retained,processing=.75*fee,loss=penalty*dispute/100
- const contribution=Math.round((net-cost-ship-processing-commission-loss)*1e6)/1e6
+ const contribution=Math.round((net-cost-ship-processing-commission-loss)*1e10)/1e10
  const profit=contribution*packs-fixed,advance=packs*(cost+ship)+fixed
  return {packs,net,retained,commission,processing,loss,contribution,profit,advance,breakEven:!fixed&&contribution>=0?0:contribution>0?Math.ceil(fixed/contribution):null,cashEnd:cash+profit}
 }
@@ -48,21 +48,22 @@ fields.forEach((el,i)=>{
  const [,v,min,max,step]=opFields[i]
  let cap=i===7?100-opValues[8]:i===8?100-opValues[7]:max
  let n=Math.max(min,Math.min(cap,+el.value||0))
- opValues[i]=[0,1,2].includes(i)?Math.floor(n):Math.round(n*100)/100
+ if(i===6)financePlan=null
+ opValues[i]=[0,1,2].includes(i)?Math.floor(n):i===6?Number(n.toFixed(4)):Math.round(n*100)/100
  if(el.value!==''&&+el.value!==opValues[i])el.value=opValues[i]
  document.querySelectorAll('[data-case]').forEach(b=>b.classList.remove('active'));draw()
  }
  el.onblur=()=>el.value=opValues[i]
 })
 document.querySelectorAll('[data-case]').forEach((b,i)=>b.onclick=()=>{
- opValues=Object.assign(opDefault.slice(),[{}, {0:45,1:6},{7:18,8:3},{0:180,10:26000}][i])
+ financePlan=null;opValues=Object.assign(opDefault.slice(),[{}, {0:45,1:6},{7:18,8:3},{0:180,10:26000}][i])
  fields.forEach((el,j)=>el.value=opValues[j]);document.querySelectorAll('[data-case]').forEach(x=>x.classList.toggle('active',b===x));draw()
 })
 function draw(){
 const {packs,net,retained,commission,processing,loss,contribution,profit,advance,breakEven,cashEnd}=month(opValues)
 const [team,buyers,qty,cost,ship,fee,rate,refund,dispute,penalty,fixed,cash]=opValues
 const delta=profit-month(opDefault).profit
-$('opResults').innerHTML=`<div class="opProfit"><div class="eyebrow">Monthly operating ${profit<0?'loss':'profit'} · before tax</div><strong>${usd(profit)}</strong><div>${delta===0?'Original profit level':usd(Math.abs(delta))+(delta>0?' above':' below')+' the original month'}</div><div class="opSide"><div>Shipped packs<b>${num(packs)}</b></div><div>Per pack before fixed costs<b>${usd(contribution)}</b></div></div></div>
+$('opResults').innerHTML=`<div class="opProfit"><div class="eyebrow">${financePlan===null?"":labels[financePlan]+" · "}Monthly operating ${profit<0?'loss':'profit'} · before tax</div><strong>${usd(profit)}</strong><div>${delta===0?'Original profit level':usd(Math.abs(delta))+(delta>0?' above':' below')+' the original month'}</div><div class="opSide"><div>Shipped packs<b>${num(packs)}</b></div><div>Per pack before fixed costs<b>${usd(contribution)}</b></div></div></div>
 <div class="panel"><h3>From retail sales to company revenue</h3>${[['Gross retail orders',packs*75],['Refunds and lost disputes',-packs*75*(refund+dispute)/100],['Seller margins',-packs*15*retained],['Company revenue',net*packs]].map(([a,b])=>`<div class="opLine"><span>${a}</span><b>${usd(b||0)}</b></div>`).join('')}<h3>Company expenses</h3>
 ${receipt([cost*packs,ship*packs,processing*packs,loss*packs,commission*packs,fixed],['Products','Shipping','Processing','Dispute fees','Team commissions','Fixed costs'])}
 <h3>Break-even</h3><p>${breakEven===null?'No profitable volume at these costs. Adjust per-pack expenses or reduce losses.':!breakEven?'No fixed costs to cover.':num(breakEven)+' shipped packs needed. '+num(Math.abs(packs-breakEven))+' packs '+(packs>=breakEven?'above':'below')+' that mark.'}</p>
@@ -118,36 +119,55 @@ function opLaunch(){
 }
 
 const startup=[50,8,10000]
+// Keep the workbook's placement and qualification mix constant across scenarios.
+const startupRates=baseCase.totals.map(total=>Number((100*total/baseCase.total).toFixed(4)))
+let startupPlan=0,financePlan=null
 function startupView(){
  const fields=[['Active sellers',5000],['Customers per seller',100],['Monthly fixed costs ($)',500000]]
- $('opBody').innerHTML=`<div class="startCard"><div class="startTop"><div><div class="eyebrow">Startup example · One month</div><h2>How many customers cover our costs?</h2></div><button class="tab" id="startReset">Reset</button></div>
- <p>Each customer buys one $75 pack. After paying sellers and covering order costs, the company has <b>${usd(month(opDefault).contribution)}</b> per pack to pay its monthly bills.</p>
- <div class="startFields">${fields.map(([name,max],i)=>'<label>'+name+'<input type="number" min="0" max="'+max+'" step="1" value="'+startup[i]+'" data-start="'+i+'"></label>').join('')}</div>
+ $('opBody').innerHTML=`<div class="startCard"><div class="startTop"><div><div class="eyebrow">Startup check · One month</div><h2>What does each plan cost?</h2></div><button class="tab" id="startReset">Reset</button></div>
+ <p>Choose a plan to see what the company pays and how many customers cover its costs. Each customer buys one $75 pack.</p>
+ <div class="startFields"><label>Compensation plan<select id="startupPlan">${labels.map((label,i)=>'<option value="'+i+'">'+label+'</option>').join('')}</select></label>
+ ${fields.map(([name,max],i)=>'<label>'+name+'<input type="number" min="0" max="'+max+'" step="1" value="'+startup[i]+'" data-start="'+i+'"></label>').join('')}</div>
  <div id="startResult" aria-live="polite"></div>
  <div class="actions"><button id="addBuyer" class="btn">Try one more customer per seller</button><button class="tab" id="advanced">See the cost breakdown →</button></div>
- <p class="small">Fictional example using different customers for each seller. The result excludes startup purchases, financing and taxes. <a class="link" href="#order">Follow a single order →</a></p></div>`
- const inputs=[...document.querySelectorAll('[data-start]')]
+ <div id="planCompare"></div>
+ <p class="small">Estimates use the same fictional 31-person team to set each plan’s average commission rate. Changing seller counts changes sales volume only. Actual payouts depend on team structure, ranks and qualifications.</p>
+ <details><summary>How these estimates work</summary><p id="rateSource"></p>
+ <p>Each kept sale gives the seller $15 and the company $60 before expenses. We reverse both amounts and the commission on 4% refunded orders and 1% lost disputes. Every shipment costs $14 for product, $6 for shipping and $2.25 for processing. Each lost dispute costs another $15.</p>
+ <p>We divide monthly fixed costs by the amount left per order and round up to the next whole customer. Startup purchases, financing and taxes are excluded. Each seller serves different customers.</p>
+ <a class="link" href="#simulator-compare">Explore the 31-person team →</a></details>
+ <p class="small"><a class="link" href="#order">Follow a single order →</a></p></div>`
+ const inputs=[...document.querySelectorAll('[data-start]')],picker=$('startupPlan')
+ function values(i){const v=opDefault.slice();v[0]=startup[0];v[1]=startup[1];v[10]=startup[2];v[6]=startupRates[i];return v}
  function refresh(){
+  picker.value=startupPlan
   const invalid=inputs.find(x=>!x.value||!x.validity.valid)
   $('advanced').disabled=!!invalid
   $('addBuyer').disabled=!!invalid||+inputs[1].value>=100||!+inputs[0].value
-  if(invalid){$('startResult').textContent='Enter a whole number from 0 to '+Number(invalid.max).toLocaleString('en-US')+' for '+fields[+invalid.dataset.start][0].toLowerCase()+'.';return}
-  inputs.forEach((x,i)=>startup[i]=+x.value)
-  const [s,n,cost]=startup, {packs,breakEven,profit,contribution}=month(values())
-  const count=x=>x.toLocaleString('en-US')
-  const gap=breakEven-packs, covered=profit>=0
-  const needed=gap>0?count(gap)+' more customer'+(gap===1?'':'s')+' needed':profit===0?'Costs covered exactly':'Costs covered'
-  const note=gap>0&&s?'With '+count(s)+' sellers, aim for '+count(Math.ceil(breakEven/s))+' customers each to cover costs.':!s&&gap>0?'Add active sellers to see the target per seller.':'Each additional pack contributes '+usd(contribution)+' after variable costs.'
-  $('startResult').innerHTML=`<div class="startRead ${covered?'positive':''}"><div><strong>${count(packs)} customers</strong><span>${count(breakEven)} needed to break even</span></div>
+  const i=startupPlan
+  $('rateSource').textContent=labels[i]+' pays '+usd(baseCase.totals[i])+' in team commissions on '+num(baseCase.total)+' commissionable volume (CV) points in the original workbook. We apply that average rate ('+startupRates[i]+'%, rounded to four decimal places) to 48 CV per kept order.'
+  if(invalid){$('planCompare').replaceChildren();$('startResult').textContent='Enter a whole number from 0 to '+num(Number(invalid.max))+' for '+fields[+invalid.dataset.start][0].toLowerCase()+'.';return}
+  inputs.forEach((x,j)=>startup[j]=+x.value)
+  const results=labels.map((_,j)=>month(values(j)))
+  const {packs,breakEven,profit,contribution,commission,retained}=results[i]
+  const team=commission*packs,margin=15*retained*packs,gap=breakEven-packs,s=startup[0]
+  const needed=gap>0?num(gap)+' more customer'+(gap===1?'':'s')+' needed':profit===0?'Costs covered exactly':'Costs covered'
+  const note=gap>0&&s?'With '+num(s)+' sellers, you need '+num(Math.ceil(breakEven/s))+' customers each if sales are evenly split.':!s&&gap>0?'Add active sellers to see the target per seller.':''
+  $('startResult').innerHTML=`<div class="paySummary">
+  <div><span>Team commissions</span><strong>${usd(team)}</strong><small>${labels[i]} · ${startupRates[i].toFixed(2)}% of CV</small></div>
+  <div><span>Total paid to sellers</span><strong>${usd(team+margin)}</strong><small>Includes ${usd(margin)} retail margin</small></div>
+  <div><span>To cover fixed costs</span><strong>${usd(contribution)}</strong><small>Per customer after order costs</small></div></div>
+  <div class="startRead ${profit>=0?'positive':''}"><div><strong>${num(packs)} customers</strong><span>${num(breakEven)} needed to break even</span></div>
   <div class="startTrack"><i style="width:${breakEven?Math.min(100,packs/breakEven*100):100}%"></i></div>
   <div><b>${needed}</b><strong>${usd(Math.abs(profit))} ${profit<0?'shortfall':profit>0?'left over':'left'}</strong></div>
-  <p>${note}</p></div>`
+  ${note?'<p>'+note+'</p>':''}</div>`
+  $('planCompare').innerHTML='<h3>Same sales, five plans</h3><div class="pcRow pcHead"><span>Plan</span><span>Team commissions</span><span>Break-even customers</span><span>Monthly result</span></div>'+results.map((r,j)=>`<button class="pcRow" aria-pressed="${j===i}" data-pick="${j}"><span>${labels[j]}</span><span>${usd(r.commission*packs)}</span><span>${num(r.breakEven)}</span><span>${usd(r.profit)}</span></button>`).join('')
  }
- function values(){const v=opDefault.slice();v[0]=startup[0];v[1]=startup[1];v[10]=startup[2];return v}
+ picker.onchange=()=>{startupPlan=+picker.value;refresh()}
+ $('planCompare').onclick=e=>{const b=e.target.closest('[data-pick]');if(b){startupPlan=+b.dataset.pick;refresh();$('planCompare').querySelector('[aria-pressed=true]').focus({preventScroll:true})}}
  inputs.forEach(x=>x.oninput=refresh)
- $('startReset').onclick=()=>{inputs.forEach((x,i)=>x.value=[50,8,10000][i]);refresh()}
+ $('startReset').onclick=()=>{startupPlan=0;inputs.forEach((x,i)=>x.value=[50,8,10000][i]);refresh()}
  $('addBuyer').onclick=()=>{inputs[1].value=+inputs[1].value+1;refresh()}
- $('advanced').onclick=()=>{opValues=values();location.hash='economics'}
+ $('advanced').onclick=()=>{opValues=values(startupPlan);financePlan=startupPlan;location.hash='economics'}
  refresh()
 }
-
