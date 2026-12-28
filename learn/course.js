@@ -69,17 +69,17 @@ if(['business','plans','how'].includes(key)){location.replace(baseURL+'reference
 if(key.startsWith('orvanna-')||['library','orvanna','handbook'].includes(key)){
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===(key==='library'?'#library':'#orvanna')))
  if(!$('handbook'))home()
- document.title=(key==='library'?'Written plans':'Orvanna case study')+' | Plan School'
+ document.title=(key==='library'?'Written plans':'Orvanna case study')+' | MLM U'
  jumpOR(key);return
 }
 const sim=key==='simulator'||key.startsWith('simulator-'),read=key==='guides'||key.startsWith('read-')
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(sim?'simulator':read?'guides':i>=0?'lessons':key)))
-document.title=(sim?'Payout simulator':read?'Written plans':i<0?'MLM compensation plans':titles[i])+' | Plan School'
+document.title=(sim?'Payout simulator':read?'Written plans':i<0?'MLM University':titles[i])+' | MLM U'
 if(sim){
  if(idx>=0||key==='simulator-compare'){
   comparing=idx<0
   if(!comparing)plan=idx
-  document.title=(comparing?'Compare all plans':labels[plan]+' simulator')+' | Plan School'
+  document.title=(comparing?'Compare all plans':labels[plan]+' simulator')+' | MLM U'
   simulator()
  }else choosePlan()
 }
