@@ -1,0 +1,15 @@
+:root{color-scheme:light;--navy:#132e4b;--border:#c6d2e1;--light:#e7edf5;--blue:#174eba}
+body,.opNav{background:#e7edf5}p,footer,.small,#progress,.caption{color:#3e546d}
+.intro,.opsHead,.opsBanner,.opProfit,.stats,.caseIntro{background:linear-gradient(115deg,#d1e0f2,#deebf6 54%,#c2dfe9);border:1px solid #b1c9de;color:#102d50}
+.intro:before{background-image:linear-gradient(#376a9c10 1px,transparent 1px),linear-gradient(90deg,#376a9c10 1px,transparent 1px)}
+.intro p,.opsBanner p,.opsHead p,.caseIntro p,.opSide,.stats{color:#334e69}
+.intro em,.intro .eyebrow,.caseIntro .eyebrow,.opsBanner .eyebrow,.opsHead .eyebrow,.opProfit .eyebrow{color:#124d9d}
+.opSide b,.stats strong{color:#112f54}.opSide,.stats div,.flowTop{border-color:#a3bed5}
+.intro .btn,.opsBanner .btn{background:#184fb5;color:#fff}.intro .ghost{background:#eff5fb;color:#153e77;border-color:#8aaacc}
+.preview,.panel,.card,details,.resources>div,.tablebox,.tab,.opNav a:not([aria-current]),.roleSelect button:not([aria-pressed=true]),.opTimeline button:not([aria-pressed=true]),td:first-child,.directory,.split div,input,select,.effects span{background-color:#f6f8fc}
+.preview{box-shadow:0 14px 30px #17395c1a}.switch,.track,.bar,.step button,.flowBox,.chapterBody figure,.art{background-color:#dfe8f2}
+.flowBox{border-color:#b2c7db}.switch [aria-pressed=true]{background:#f7faff}.libraryList details details{background:#edf3f9}
+.opLine,.opInputs label,.phaseCard label{border-color:#d4dfeb}.stats div:first-child{border-left:none}
+tr:first-child td,tr:last-child td{background:#cbdced;color:#122e4d}.sel td,.hi,.sel td:first-child{background:#dceaff}.chapterBody .booktable td{background:#f6f8fc!important}
+input,select{border-color:#a1b4ca}.step input{border:none}.opNav a[aria-current],.roleSelect [aria-pressed=true],.opTimeline [aria-pressed=true]{background:#1d4c81;color:white}
+

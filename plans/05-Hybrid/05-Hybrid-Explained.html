@@ -3,8 +3,8 @@
 <title>Hybrid, explained</title>
 <style>
   :root { --paper:#ECF5F5; --tile:#FFFFFF; --ink:#14212B; --ink2:#4A5560; --rule:#D9D4CA; --accent:#1B7F86; --soft:#D6ECEC; --flag:#B8461B; --flag-soft:#F8E7DF; }
-  :root[data-theme="dark"] { --paper:#12171C; --tile:#1B2229; --ink:#ECE8E0; --ink2:#AEB4BA; --rule:#333C45; --soft:#16343A; --flag-soft:#3E2419; }
-  :root[data-theme="dark"] figure svg { filter:brightness(.92); } :root[data-theme="dark"] .calc input, :root[data-theme="dark"] .calc select { background:#2A2F36; color:#ECE8E0; } :root[data-theme="dark"] .hi td { background:#2E2A1A; } :root[data-theme="dark"] .series a { background:var(--tile); color:var(--ink2); } :root[data-theme="dark"] .series a.on { background:var(--accent); color:#fff; }
+
+
   .theme { margin-left:auto; background:var(--tile); color:var(--ink); border:1px solid var(--rule); padding:5px 10px; font-size:13px; cursor:pointer; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--paper); color:var(--ink); font-family:"Segoe UI",system-ui,sans-serif; font-size:16px; line-height:1.5; }
@@ -40,13 +40,8 @@
   .bar b { margin-right:auto; } .bar button, .bar a { background:var(--accent); color:#fff; border:0; padding:6px 12px; font-size:13px; cursor:pointer; text-decoration:none; } .bar a.alt { background:#fff; color:#14212B; }
   @page { size:A4; margin:12mm; }
   @media print { section { break-inside:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact; } body { background:#fff; } .series, .bar { display:none; } .wrap { padding:0; max-width:none; } .say, .box, .bar div { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
-</style><script>
-(function(){try{var t=localStorage.getItem('mlmTheme');if(!t){t='light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
-function mlmApplyBtn(){var b=document.getElementById('themeBtn');if(b){b.textContent=(document.documentElement.getAttribute('data-theme')==='dark')?'Light':'Dark';}}
-function mlmToggleTheme(){var d=document.documentElement.getAttribute('data-theme')==='dark';var t=d?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('mlmTheme',t);}catch(e){}mlmApplyBtn();}
-document.addEventListener('DOMContentLoaded',mlmApplyBtn);
-</script></head><body><div class="wrap">
-<nav class="series"><a href="../../index.html" style="font-weight:700">Home</a><a href="../01-Unilevel/01-Unilevel-Explained.html" class="">1 Unilevel</a><a href="../02-Binary/02-Binary-Explained.html" class="">2 Binary</a><a href="../03-Matrix/03-Matrix-Explained.html" class="">3 Matrix</a><a href="../04-Stairstep-Breakaway/04-Stairstep-Breakaway-Explained.html" class="">4 Stairstep breakaway</a><a href="../05-Hybrid/05-Hybrid-Explained.html" class="on">5 Hybrid</a><a href="../06-Comparison/06-Five-Plans-Compared.html" class="">Compare</a><button class="theme" onclick="mlmToggleTheme()" id="themeBtn">Dark</button></nav>
+</style><style>@media screen{:root{color-scheme:light;--paper:#e7edf4;--tile:#f6f8fc;--ink:#142a41;--ink2:#3e5369;--rule:#c5d1df}}</style></head><body><div class="wrap">
+<nav class="series"><a href="../../index.html" style="font-weight:700">Home</a><a href="../01-Unilevel/01-Unilevel-Explained.html" class="">1 Unilevel</a><a href="../02-Binary/02-Binary-Explained.html" class="">2 Binary</a><a href="../03-Matrix/03-Matrix-Explained.html" class="">3 Matrix</a><a href="../04-Stairstep-Breakaway/04-Stairstep-Breakaway-Explained.html" class="">4 Stairstep breakaway</a><a href="../05-Hybrid/05-Hybrid-Explained.html" class="on">5 Hybrid</a><a href="../06-Comparison/06-Five-Plans-Compared.html" class="">Compare</a></nav>
 <div class="bar"><b>Hybrid, explained</b><button onclick="window.print()">Print, or save as PDF</button><a class="alt" href="05-Hybrid-Explained.pdf" download>Download the PDF</a></div>
 <div class="eyebrow">Comp plan explainers · 5 of 5</div>
 <h1>Hybrid, explained</h1>
