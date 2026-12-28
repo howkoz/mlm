@@ -67,6 +67,7 @@ function render(){
 const key=location.hash.slice(1), i=films.findIndex(f=>f.key===key),idx=films.slice(0,5).findIndex(f=>f.key===key.split('-')[1])
 if(['business','plans','how'].includes(key)){location.replace(baseURL+'reference.html#'+key);return}
 if(key.startsWith('orvanna-')||['library','orvanna','handbook'].includes(key)){
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===(key==='library'?'#library':'#orvanna')))
  if(!$('handbook'))home()
  document.title=(key==='library'?'Written plans':'Orvanna case study')+' | Plan School'
  jumpOR(key);return
