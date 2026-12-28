@@ -1,19 +1,19 @@
 const opTabs=['operate','economics','company','launch']
-const opNames=['Follow the dollar','Company finances','Who does what','Launch roadmap']
+const opNames=['Startup check','Company finances','Who does what','Launch roadmap']
 function operations(page){
-const i=opTabs.indexOf(page)
+const i=page==='order'?0:opTabs.indexOf(page)
 document.title=opNames[i]+' | Running an MLM | MLM U'
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#operate'))
-$('main').innerHTML=`<div class="ops"><div class="opsHead"><div><div class="eyebrow">MLM UNIVERSITY &nbsp; / &nbsp; BUSINESS OPERATIONS</div><h1>Running an MLM</h1><p>Follow one order, test the monthly numbers and meet the teams behind the business.</p></div>
+$('main').innerHTML=`<div class="ops"><div class="opsHead"><div><div class="eyebrow">MLM UNIVERSITY &nbsp; / &nbsp; BUSINESS OPERATIONS</div><h1>Running an MLM</h1><p>Start with the customer target. Then explore costs, team roles and the launch plan.</p></div>
 <svg viewBox="0 0 355 135" aria-hidden="true"><defs><pattern id="dotsOps" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#51769d44"/></pattern></defs><rect width="355" height="135" fill="url(#dotsOps)"/>
 <g fill="none" stroke="#5c85ae" stroke-width="2"><path d="M25 92H330M48 92L128 38L203 74L291 27" stroke-dasharray="5 5"/></g>
-${[[48,92],[128,38],[203,74],[291,27]].map(([x,y],j)=>`<g transform="translate(${x} ${y})"><path d="M-30 0V9L0 24L30 9V0" fill="#3974c9"/><path d="M-30 0L0 -15L30 0L0 15Z" fill="${i===j?'#59efd3':'#bde5ff'}"/><circle r="5" fill="#143769"/><text y="41" text-anchor="middle" font-size="12" font-weight="bold" fill="#163755">${['Order','Money','Team','Launch'][j]}</text></g>`).join('')}</svg></div>
+${[[48,92],[128,38],[203,74],[291,27]].map(([x,y],j)=>`<g transform="translate(${x} ${y})"><path d="M-30 0V9L0 24L30 9V0" fill="#3974c9"/><path d="M-30 0L0 -15L30 0L0 15Z" fill="${i===j?'#59efd3':'#bde5ff'}"/><circle r="5" fill="#143769"/><text y="41" text-anchor="middle" font-size="12" font-weight="bold" fill="#163755">${['Target','Money','Team','Launch'][j]}</text></g>`).join('')}</svg></div>
 <div class="opNav">${opNames.map((label,j)=>`<a href="#${opTabs[j]}" ${j===i?'aria-current="page"':''}><span>0${j+1}</span>${label}</a>`).join('')}</div>
-<div id="opBody"></div><div class="row opNext"><a href="#business" class="link">Read the business guide →</a><a class="btn" href="#${opTabs[(i+1)%4]}">${i===3?'Replay the order':opNames[i+1]} →</a></div></div>`
-;[opMap,opMoney,opRoles,opLaunch][i]();scrollTo(0,0)
+<div id="opBody"></div><div class="row opNext"><a href="#business" class="link">Read the business guide →</a><a class="btn" href="#${opTabs[(i+1)%4]}">${i===3?'Startup check':opNames[i+1]} →</a></div></div>`
+if(page==="order")opMap();else [startupView,opMoney,opRoles,opLaunch][i]();scrollTo(0,0)
 }
 function opMap(){
-$('opBody').innerHTML=`<iframe title="Animated order journey" id="opFrame" src="${asset}order.html?v=day"></iframe><div class="panel opsReceipt"><div><div class="eyebrow">Completed sale · one pack</div><h2>Where the $75 goes</h2><p>The store collects $75 for the seller. After the seller’s $15 retail margin, $60 belongs to the company before expenses. The five eligible sponsors share $12, calculated on 48 commissionable points.</p></div><div>${receipt([15,14,6,2.25,12,25.75],['Retail margin','Product cost','Shipping','Payment fee','Team commissions','Left for overhead'])}</div></div>
+$('opBody').innerHTML=`<iframe title="Animated order journey" id="opFrame" src="${asset}order.html?v=type3"></iframe><div class="panel opsReceipt"><div><div class="eyebrow">Completed sale · one pack</div><h2>Where the $75 goes</h2><p>The store collects $75 for the seller. After the seller’s $15 retail margin, $60 belongs to the company before expenses. The five eligible sponsors share $12, calculated on 48 commissionable points.</p></div><div>${receipt([15,14,6,2.25,12,25.75],['Retail margin','Product cost','Shipping','Payment fee','Team commissions','Left for overhead'])}</div></div>
 <details><summary>Why the last $25.75 is not net profit</summary><p>It still has to pay for the team, software, product support and other fixed expenses. A returned order also costs money. Try the monthly calculator to spread those costs across all sales.</p><p><a class="link" href="#economics">Calculate a month →</a></p></details>`
 const frame=$('opFrame')
 frame.onload=()=>{let main=frame.contentDocument.querySelector('main');if(!main)return;new ResizeObserver(()=>{frame.style.height=Math.ceil(main.getBoundingClientRect().height+4)+'px'}).observe(main)}
@@ -116,3 +116,38 @@ function opLaunch(){
  document.querySelectorAll('[data-phase]').forEach((b,i)=>b.onclick=()=>show(i));progress();show(0)
  $('saved').textContent='Checkmarks are stored in this browser only.'
 }
+
+const startup=[50,8,10000]
+function startupView(){
+ const fields=[['Active sellers',5000],['Customers per seller',100],['Monthly fixed costs ($)',500000]]
+ $('opBody').innerHTML=`<div class="startCard"><div class="startTop"><div><div class="eyebrow">Startup example · One month</div><h2>How many customers cover our costs?</h2></div><button class="tab" id="startReset">Reset</button></div>
+ <p>Each customer buys one $75 pack. After paying sellers and covering order costs, the company has <b>${usd(month(opDefault).contribution)}</b> per pack to pay its monthly bills.</p>
+ <div class="startFields">${fields.map(([name,max],i)=>'<label>'+name+'<input type="number" min="0" max="'+max+'" step="1" value="'+startup[i]+'" data-start="'+i+'"></label>').join('')}</div>
+ <div id="startResult" aria-live="polite"></div>
+ <div class="actions"><button id="addBuyer" class="btn">Try one more customer per seller</button><button class="tab" id="advanced">See the cost breakdown →</button></div>
+ <p class="small">Fictional example using different customers for each seller. The result excludes startup purchases, financing and taxes. <a class="link" href="#order">Follow a single order →</a></p></div>`
+ const inputs=[...document.querySelectorAll('[data-start]')]
+ function refresh(){
+  const invalid=inputs.find(x=>!x.value||!x.validity.valid)
+  $('advanced').disabled=!!invalid
+  $('addBuyer').disabled=!!invalid||+inputs[1].value>=100||!+inputs[0].value
+  if(invalid){$('startResult').textContent='Enter a whole number from 0 to '+Number(invalid.max).toLocaleString('en-US')+' for '+fields[+invalid.dataset.start][0].toLowerCase()+'.';return}
+  inputs.forEach((x,i)=>startup[i]=+x.value)
+  const [s,n,cost]=startup, {packs,breakEven,profit,contribution}=month(values())
+  const count=x=>x.toLocaleString('en-US')
+  const gap=breakEven-packs, covered=profit>=0
+  const needed=gap>0?count(gap)+' more customer'+(gap===1?'':'s')+' needed':profit===0?'Costs covered exactly':'Costs covered'
+  const note=gap>0&&s?'With '+count(s)+' sellers, aim for '+count(Math.ceil(breakEven/s))+' customers each to cover costs.':!s&&gap>0?'Add active sellers to see the target per seller.':'Each additional pack contributes '+usd(contribution)+' after variable costs.'
+  $('startResult').innerHTML=`<div class="startRead ${covered?'positive':''}"><div><strong>${count(packs)} customers</strong><span>${count(breakEven)} needed to break even</span></div>
+  <div class="startTrack"><i style="width:${breakEven?Math.min(100,packs/breakEven*100):100}%"></i></div>
+  <div><b>${needed}</b><strong>${usd(Math.abs(profit))} ${profit<0?'shortfall':profit>0?'left over':'left'}</strong></div>
+  <p>${note}</p></div>`
+ }
+ function values(){const v=opDefault.slice();v[0]=startup[0];v[1]=startup[1];v[10]=startup[2];return v}
+ inputs.forEach(x=>x.oninput=refresh)
+ $('startReset').onclick=()=>{inputs.forEach((x,i)=>x.value=[50,8,10000][i]);refresh()}
+ $('addBuyer').onclick=()=>{inputs[1].value=+inputs[1].value+1;refresh()}
+ $('advanced').onclick=()=>{opValues=values();location.hash='economics'}
+ refresh()
+}
+

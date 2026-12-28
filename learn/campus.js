@@ -24,8 +24,8 @@ function showReader(){
  if(!single)mountTabs(i,mode)
  const tools=main.querySelector('.studyTools'),host=$('reader')
  scrollTo(0,0)
- readerStyle??=fetch(asset+'reader.css').then(r=>{if(!r.ok)throw Error('Missing reader styles');return r.text()})
- Promise.all([import('./readers/'+hash+'.js'),readerStyle]).then(([mod,style])=>{
+ readerStyle??=fetch(asset+'reader.css?v=type3').then(r=>{if(!r.ok)throw Error('Missing reader styles');return r.text()})
+ Promise.all([import('./readers/'+hash+'.js?v=type3'),readerStyle]).then(([mod,style])=>{
   if(signal.aborted)return
   const scope=host.attachShadow({mode:'open'})
   host.className=mode

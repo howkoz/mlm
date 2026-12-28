@@ -19,3 +19,10 @@ p,.page p{font-size:16px;line-height:1.65;color:#334e69;max-width:90ch}
 @media print{section,.page,.main,.scrollTable{overflow:visible!important;box-shadow:none;padding:4px;border:none}table{font-size:10px}th,td{padding:4px}.page.cover{min-height:0}}
 .steps b{display:block}.out #bar{padding:0;margin:10px 0;gap:0;align-items:stretch;border-radius:8px;background:#dae6f5}.say .k,.box .k{font:800 12px Manrope,sans-serif}
 @media(max-width:650px){.wrap .grid,.page .grid{grid-template-columns:1fr}.wrap .calc input{max-width:100%}}
+
+:where(body, :host) {--font-body:Manrope,Arial,sans-serif;--font-mono:var(--font-body);--font-display:var(--font-body)}
+*,svg text,svg tspan{font-family:Manrope,Arial,sans-serif!important}
+figure:has(>svg){overflow-x:auto;max-width:100%}
+.wrap figure>svg,.page:not(:has(.main)) figure>svg{min-width:880px}
+figcaption,.page figcaption,.wrap figcaption{font:500 14px/1.55 Manrope,Arial,sans-serif;color:#415974;margin-top:10px}
+@media print{.wrap figure>svg,.page:not(:has(.main)) figure>svg{min-width:0}}

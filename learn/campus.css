@@ -10,3 +10,17 @@
 .studyBar+.lesson,.studyBar+.space{padding-top:24px}
 @media(max-width:760px){.studyBar{padding:12px}.studyBar>div{gap:3px}.studyBar a{padding:8px;font-size:13px}.studyBar label,.studyBar select{width:100%}.studyTools select{width:100%}}
 @media print{body:has(#reader) :is(header,footer,.studyBar,.studyTools,#main>#reader~*){display:none!important}#main{width:100%;margin:0}}
+
+:where(body, :host) {--font-body:Manrope,Arial,sans-serif;--font-mono:var(--font-body);--font-display:var(--font-body)}
+*,svg text,svg tspan{font-family:Manrope,Arial,sans-serif!important}
+.startCard{background:#f7f9fc;border:1px solid #bfcee0;border-radius:20px;padding:clamp(16px,2.6vw,34px)}
+.startTop,.startRead>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.startCard h2{font-size:clamp(23px,2.6vw,34px);margin:7px 0}.startCard p{max-width:88ch;margin:8px 0}
+.startFields{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:20px 0}
+.startFields label{color:#354e68;font-size:14px;font-weight:750;min-width:0}
+.startFields input{display:block;width:100%;min-width:0;border:1px solid #a2b8d0;border-radius:10px;padding:10px;color:#132e4b;font-weight:750;font-size:20px;margin-top:6px;background:#fff}
+.startRead{padding:20px;border-radius:14px;background:#e6eef9;--result:#93400f}.startRead.positive{--result:#00685c}
+.startRead strong{font-size:clamp(18px,2vw,24px)}.startRead div:nth-child(3){color:var(--result)}.startTrack{height:13px;background:#c2d2e7;border-radius:10px;overflow:hidden;margin:14px 0}.startTrack i{height:100%;background:#2157bc;border-radius:10px}.positive .startTrack i{background:#00786c}
+.startCard button:disabled{opacity:.55;cursor:default}.startCard .actions{margin:18px 0}
+@media(prefers-reduced-motion:no-preference){.startTrack i{animation:grow .45s ease-out;transform-origin:left}}
+@media(max-width:680px){.startFields{grid-template-columns:1fr;gap:8px}.startFields label{display:flex;align-items:center;justify-content:space-between}.startFields input{width:38%;font-size:16px}.startRead{padding:14px}.startCard .actions button{width:100%;white-space:normal}}
