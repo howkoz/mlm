@@ -19,7 +19,7 @@ function showReader(){
  if(!single&&!(i>=0&&['full','book','sale','team'].includes(mode)&&hash===mode+'-'+key))return false
  const signal=readerLife.signal
  const main=$('main')
- document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('active',a.hash===(mode==='business'?'#operate':mode==='comparison'?'#compare':'#guides')))
+ document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('active',a.hash===(mode==='business'?'#operate':mode==='comparison'?'#compare':'#library')))
  main.innerHTML='<div class="studyTools"></div><article id="reader" aria-live="polite">Loading lesson...</article>'
  if(!single)mountTabs(i,mode)
  const tools=main.querySelector('.studyTools'),host=$('reader')

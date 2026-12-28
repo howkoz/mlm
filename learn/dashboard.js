@@ -8,7 +8,7 @@ function hub(){
 return `<div class="intro"><div><div class="eyebrow">DIRECT SELLING &nbsp; / &nbsp; LEARNING CENTER</div>
 <h1>Compensation<br>plans, <em>explained.</em></h1>
 <p>Follow a sale through five MLM plans. See who qualifies, how payments move up a team and why the same orders can produce different commissions.</p>
-<div class="actions"><a href="#lessons" class="btn">Explore the plans &nbsp; ↓</a><a href="#simulator" class="btn ghost">Try the simulator →</a></div></div>
+<div class="actions"><a href="#lessons" class="btn">Watch the videos →</a><a href="#library" class="btn ghost">Read the plans →</a></div></div>
 <div class="preview"><div class="row"><strong>Monthly commissions</strong><span class="pill">31 people</span></div>
 <div class="switch" id="switch">${['Whole team','Ana','Ben','Cara'].map((n,i)=>`<button data-id="${i-1}" aria-pressed="${!i}">${n}</button>`).join('')}</div>
 <div id="mini"></div><div class="row caption"><span>Workbook example · ${num(baseCase.total)} CV</span><a href="#simulator">Edit orders →</a></div></div></div>`

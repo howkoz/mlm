@@ -22,19 +22,23 @@ if(i==4) s+='<circle cx="150" cy="28" r="22" fill="none" stroke="currentColor" s
 return '<svg viewBox="0 0 300 160" aria-hidden="true">'+s+'</svg>'}
 function done(f){try{return localStorage.getItem('watched-'+f.key)==='yes'}catch{return false}}
 function home(){
-$('main').innerHTML=hub()+`<div class="opsBanner"><div><div class="eyebrow">Inside the business</div><h2>Running an MLM</h2><p>See how many customers a startup needs to pay its monthly bills.</p></div><a class="btn" href="#operate">Try the startup check →</a></div><div class="directory"><a href="#lessons">01 &nbsp; Films</a><a href="#library">02 &nbsp; Written plans</a><a href="#compare">03 &nbsp; Compare</a><a href="#operate">04 &nbsp; Startup check</a><a href="#words">05 &nbsp; Glossary</a></div><section id="lessons"><div class="row"><div><div class="eyebrow">Explore the library</div><h2>Five plans and a comparison</h2><p>Start with Unilevel. Each film follows the same ten people. The written guides use the simulator’s 31-person team.</p></div><span id="progress">${films.filter(done).length} of 6 watched on this device</span></div>
-<div class="cards">${films.map((f,i)=>`<div class="card" style="--bg:${palettes[i][0]};--ink:${palettes[i][1]}"><a href="#${f.key}"><div class="art"><span class="tag">FILM 0${i+1}</span>${art(i)}<span class="play">▶ &nbsp;${time(f.duration)}</span></div><div class="body"><h3>${titles[i]}</h3><p>${info[i][0]}</p><div class="meta"><span>${done(f)?'✓ Watch again':'Watch film'}</span><span>→</span></div></div></a><a class="read" href="${i<5?"#read-"+f.key:"#comparison"}">${i<5?"Read the plan & explore diagrams":"Read the comparison"} ↗</a></div>`).join('')}</div></section>
+$('main').innerHTML=hub()+`<section id="lessons"><div class="row"><div><div class="eyebrow">Videos</div><h2>Five plans and a comparison</h2><p>Start with Unilevel. Each film follows the same ten people. The written guides use the simulator’s 31-person team.</p></div><span id="progress">${films.filter(done).length} of 6 watched on this device</span></div>
+<div class="cards">${films.map((f,i)=>`<div class="card" style="--bg:${palettes[i][0]};--ink:${palettes[i][1]}"><a href="#${f.key}"><div class="art"><span class="tag">FILM 0${i+1}</span>${art(i)}<span class="play">▶ &nbsp;${time(f.duration)}</span></div><div class="body"><h3>${titles[i]}</h3><p>${info[i][0]}</p><div class="meta"><span>${done(f)?'✓ Watch again':'Watch film'}</span><span>→</span></div></div></a><a class="read" href="${i<5?"#read-"+f.key:"#comparison"}">${i<5?"Read the guide":"Read the comparison"} ↗</a></div>`).join('')}</div></section>
 ${library()}<section id="compare"><div class="eyebrow">Film example · 10 people</div><h2>Same month, different results</h2><p>Ten fictional people bought 10 packs and sold 18 more to customers. Each pack counts for 48 commission points, or CV. That gives the team 1,344 CV.</p><div class="actions"><a class="tab" href="#comparison">Read the 31-person comparison</a><a class="tab" href="#simulator-compare">Compare in the simulator</a></div><br>
 <div class="cols"><div class="panel"><h3>Follow one person</h3><p><label for="person">Choose a team member</label> &nbsp;<select id="person">${people.map(([n],i)=>'<option value="'+i+'">'+n+'</option>').join('')}<option value="10">Whole team</option></select></p><p id="about"></p><div id="bars" class="sub" aria-live="polite"></div><p class="small">Plan commissions only. A zero means no commission this month. Retail margin is separate.</p></div>
 <div class="panel"><h3>What happens on one sale?</h3><p>You buy a pack for $60 and sell it to a customer for $75. You keep a $15 margin before expenses. Your direct sponsor may also receive commission.</p><p>Try changing how many packs your customers buy. Assume the sponsor is active and all sales stand.</p><br><label for="packs">Packs sold &nbsp; <b id="num"></b></label><input type="range" id="packs" min="1" max="12" value="1"><div id="result" aria-live="polite"></div><p class="small">This separate example uses the Unilevel first-level rate. Moving the slider leaves the ten-person film example unchanged.</p></div></div></section>
-<div class="actions"><a class="btn" href="#simulator">Edit orders in the 31-person simulator →</a></div><section id="words"><div class="eyebrow">Plain English</div><h2>Words you’ll hear</h2>${[
+<section id="words"><div class="eyebrow">Plain English</div><h2>Words you’ll hear</h2>${[
 ['What is a compensation plan?','A company’s rules for who qualifies, which orders count and how much commission is paid. Multi-level marketing (MLM) can pay people on sales across several layers of a team.'],
 ['How are PV and CV different?','Personal volume (PV) helps decide if you qualify. In these films one pack gives 60 PV, enough to be active for the month. Your customers’ orders count too. Commissionable volume (CV) is the number used for pay. That same pack gives 48 CV.'],
 ['What are sponsor, upline and placement?','Your sponsor introduced you. The chain of people above you is your upline. Placement is your spot on a team diagram. Some plans put you under someone other than your sponsor, called spillover.'],
 ['What is a leg?','A person immediately below you and everyone under that person form a branch, also called a leg. A binary plan has two branches.'],
 ['Is a commission the same as profit?','No. To estimate net profit, add your commission and retail margin, then account for expenses such as fees, unsold products and shipping. Refunds can reverse earlier payments.'],
 ['Why are there different numbers in the reference library?','This course uses the December 2026 whiteboard examples with ten people and up to eight paid levels. The written guides and simulator model 31 people with different rates. Compare results within one model at a time.']
-].map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}<p class="sub">Ready for a different example? <a href="#guides">Read the written guides ↗</a></p></section>`
+].map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}<p class="sub">Ready for a different example? <a href="#library">Browse all plans →</a></p></section>`
+const section=location.hash.slice(1)
+const focused=['library','compare','words','lessons'].includes(section)
+for(const child of $('main').children)child.hidden=focused?child.id!==section:!child.matches('.intro,#lessons')
+if(focused)document.title=({library:'Plans',compare:'Compare',words:'Glossary',lessons:'Videos'})[section]+' | MLM U'
 bindPlanSearch();mini(-1);$('person').onchange=()=>{let i=+$('person').value,all=i==10,[n,s,o,c]=people[i]||[],vals=films.slice(0,5).map(f=>all?f.total:f.pay[i]);$('about').textContent=all?'All ten members combined.':(s?s+' introduced '+n+'. ':'You introduced Ben, Cara and Dev. ')+o+' personal pack and '+c+' customer '+(c==1?'pack':'packs')+'.'
 $('bars').innerHTML=vals.map((v,j)=>`<div class="row"><a href="#${films[j].key}">${titles[j]} ↗</a><b>${money(v)}</b></div><div class="bar"><i style="width:${100*v/Math.max(1,...vals)}%"></i></div>`).join('')}
 $('person').onchange()
@@ -70,12 +74,12 @@ if(key==="order"||opTabs.includes(key)){operations(key);return}
 if(['plans','handbook'].includes(key)){location.replace('#library');return}
 if(key==='library'){
  document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('active',a.hash==='#library'))
- if(!$('library'))home()
+ home()
  document.title='Written plans | MLM U'
- $('library').scrollIntoView();return
+ scrollTo(0,0);return
 }
 const sim=key==='simulator'||key.startsWith('simulator-'),read=key==='guides'||key.startsWith('read-')
-document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(sim?'simulator':read?'guides':i>=0?'lessons':key)))
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(sim?'simulator':read?'library':i>=0?'lessons':key)))
 document.title=(sim?'Payout simulator':read?'Written plans':i<0?'MLM University':titles[i])+' | MLM U'
 if(sim){
  if(idx>=0||key==='simulator-compare'){
@@ -88,5 +92,5 @@ if(sim){
 else if(read)guide(Math.max(idx,0))
 else if(i>=0){lesson(i);if(i<5)mountTabs(i,"film")}
 else home()
-if(['lessons','compare','words'].includes(key))$(key).scrollIntoView();else scrollTo(0,0)}
+scrollTo(0,0)}
 window.addEventListener('hashchange',render)

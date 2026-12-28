@@ -50,3 +50,5 @@ body{font-size:16px;line-height:1.6;font-weight:500}
 .wrap .libraryList>details>summary span{font-size:14px;letter-spacing:.025em}
 @media(max-width:1000px){header{flex-wrap:wrap}header nav{flex-wrap:wrap;gap:12px 16px}}
 @media(max-width:680px){.wrap :is(.btn,.link,.tab),header nav a,.studyBar a,.studyTools :is(a,button),.wrap .opNav a{font-size:14px}.wrap .pcHead{font-size:12px}.wrap .libraryList>details>summary{font-size:17px}.wrap .btn{white-space:normal}}
+#main>[hidden]{display:none!important}
+#main>section:not([hidden]){padding-top:30px}
