@@ -37,7 +37,7 @@ function calculate(orders){
    [['Personal · '+rank[i]+'%',cv[i]*rank[i]/100],['Rate differences',diff[i]],['Director overrides',gen[i]]],
    [['Level commissions',base[i]],['Direct team match',match[i]],['Leadership pool',pool[i]],['Ceiling adjustment',(base[i]+match[i]+pool[i])*(scale-1)]]]
   const details=['Sponsor chain · five paid levels','Left '+left+' CV / Right '+right+' CV. Unpaired volume '+Math.abs(left-right)+' CV.','Two seats per person · five paid rows',group[i]+' group CV · '+({0:'Associate',5:'Supervisor',10:'Manager',15:'Director'})[rank[i]],leaders.length+' eligible leaders · 25% company ceiling']
-  return {name,parts,details,pay:parts.map(a=>sum(a.map(x=>x[1])))}
+  return {name,left,right,parts,details,pay:parts.map(a=>sum(a.map(x=>x[1])))}
  })
  return {rows,total,cv,totals:rates.concat([[],[]]).map((_,j)=>sum(rows.map(r=>r.pay[j])))}
 }

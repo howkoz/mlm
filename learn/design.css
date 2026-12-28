@@ -14,3 +14,5 @@ header,.wrap,footer{width:min(1200px,92%)}header{padding:21px 0}header a{white-s
 
 
 #impact .panel{margin-top:22px;background:#eaf3ff;border-color:#c6defb}.effects{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}.effects span{padding:6px 13px;border:1px solid #c7dbf7;background:white;border-radius:8px;font-size:14px}.effects b{margin-left:8px;color:#154590}.switch button:first-child{flex:1.4}input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+
+.picker{margin-top:30px}.picker .art svg{height:105px}.picker .meta{justify-content:start}.portion{margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}.portion .track{margin-top:4px}.portion i{height:7px}.amount strong{font-size:24px;color:#114ec7}.amount{margin:8px 0}.picker a:focus-visible{outline-offset:2px}

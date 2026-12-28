@@ -44,7 +44,7 @@ $('packs').oninput()}
 function lesson(i){
 const f=films[i],x=info[i],chapters=f.chapters.slice()
 if(i<5)chapters.push([[244.611,273.326,276.553,298.543,292.855][i],'The ten-person example'])
-$('main').innerHTML=`<article class="lesson"><div class="row"><a href="#lessons" class="link">← All films</a><button class="link" id="share">Copy lesson link</button></div><div class="eyebrow">Film 0${i+1} / 06 · ${time(f.duration)} · English captions</div><h1>${titles[i]}</h1><p>${x[0]}</p><div class="actions"><a class="tab" href="#simulator-${i<5?f.key:"unilevel"}">Open simulator ↗</a><a class="tab" href="#${i<5?"read-"+f.key:"guides"}">Written guides →</a></div>
+$('main').innerHTML=`<article class="lesson"><div class="row"><a href="#lessons" class="link">← All films</a><button class="link" id="share">Copy lesson link</button></div><div class="eyebrow">Film 0${i+1} / 06 · ${time(f.duration)} · English captions</div><h1>${titles[i]}</h1><p>${x[0]}</p><div class="actions"><a class="tab" href="#simulator-${i<5?f.key:"compare"}">Open simulator ↗</a><a class="tab" href="#${i<5?"read-"+f.key:"guides"}">Written guides →</a></div>
 <div class="watch"><div><video id="player" controls playsinline preload="metadata" aria-label="${titles[i]} whiteboard film" src="${asset}media/${f.key}.mp4"><track kind="captions" label="English" srclang="en" src="${asset}media/${f.key}.vtt"></video><details id="trans"><summary>Search the transcript</summary><div class="scroll"><input id="search" aria-label="Search transcript" placeholder="Find a word or phrase"><div id="cues"></div></div></details></div>
 <div class="panel"><h3>Jump to a chapter</h3><br>${chapters.map(([s,t])=>`<button class="chapter" data-t="${s}"><span>${time(s)}</span>${t}</button>`).join('')}</div></div>
 <div class="cols"><div class="panel"><div class="eyebrow">In plain English</div><p>${x[1]}</p><p>${x[2]}</p></div><div class="panel"><div class="eyebrow">From the film</div><div class="math">${x[3]}</div><p>${x[4]}</p><p><a class="link" href="#compare">Compare all five plans →</a></p></div></div>
@@ -67,9 +67,16 @@ function render(){
 const key=location.hash.slice(1), i=films.findIndex(f=>f.key===key),idx=films.slice(0,5).findIndex(f=>f.key===key.split('-')[1])
 if(['business','plans','how'].includes(key)){location.replace(baseURL+'reference.html#'+key);return}
 const sim=key==='simulator'||key.startsWith('simulator-'),read=key==='guides'||key.startsWith('read-')
-document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(read?'guides':i>=0?'lessons':key)))
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(sim?'simulator':read?'guides':i>=0?'lessons':key)))
 document.title=(sim?'Payout simulator':read?'Written plans':i<0?'MLM compensation plans':titles[i])+' | Plan School'
-if(sim){if(idx>=0)plan=idx;simulator()}
+if(sim){
+ if(idx>=0||key==='simulator-compare'){
+  comparing=idx<0
+  if(!comparing)plan=idx
+  document.title=(comparing?'Compare all plans':labels[plan]+' simulator')+' | Plan School'
+  simulator()
+ }else choosePlan()
+}
 else if(read)guide(Math.max(idx,0))
 else if(i>=0)lesson(i)
 else home()
